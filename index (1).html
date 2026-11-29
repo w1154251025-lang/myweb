@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 【自訂區】網頁標題與 SEO 描述 -->
+  <title>潘利安 Li-An Pan | 龍華科技大學 × 遠雄自由貿易港區 × 跨文化國際運籌</title>
+  <meta name="description" content="潘利安（Li-An Pan）個人網站。來自印尼的跨文化商業與國際運籌實踐者，龍華科技大學學生、遠雄自由貿易港區實務歷練、中山工商商業經營科傑出畢業生，TOEIC 965分、華語C1流利級、ESP全國賽商業與管理類冠軍。">
+
+  <!-- 引入 Google Fonts (Noto Sans TC 與 Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 引入 Google Fonts (Space Grotesk、JetBrains Mono、Noto Sans TC 與 Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- 引入 Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- 設定 Tailwind 自訂色票（深海藍 #0B192C、航空青 #00B4D8、金色獎章 #F59E0B、Pink Guy 亮粉 #FF1493） -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+            pinkdisplay: ['Space Grotesk', 'Noto Sans TC', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            deepsea: {
+              800: '#132844',
+              900: '#0B192C',
+              950: '#060E1A',
+            },
+            aerocyan: {
+              400: '#38BDF8',
+              500: '#00B4D8',
+              600: '#0096B4',
+            },
+            medal: {
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            },
+            pinkguy: {
+              hot: '#FF1493',
+              bright: '#FF2A9D',
+              soft: '#FF85C8',
+              pale: '#FFF0F7',
+              ink: '#0A0A0A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CSS 變數與航空運籌經緯網格微紋理
+       ========================================================================== */
+    :root {
+      --color-bg: #F4F7FB;
+      --color-surface: #FFFFFF;
+    }
+
+    html.dark {
+      --color-bg: #0B192C;
+      --color-surface: #11243E;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* 國際航線經緯網格背景 */
+    .aero-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 180, 216, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 180, 216, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+    html.dark .aero-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 180, 216, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 180, 216, 0.08) 1px, transparent 1px);
+    }
+
+    /* 捲動進場微動效 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 金色獎章微光效果 */
+    .medal-glow {
+      box-shadow: 0 4px 20px -2px rgba(245, 158, 11, 0.25);
+    }
+
+    /* ==========================================================================
+       純粹 Pink Guy / Filthy Frank Neo-Brutalist 視覺樣式
+       ========================================================================== */
+    .pinkguy-grid-bg {
+      background-color: #FFF0F7;
+      background-image:
+        linear-gradient(to right, rgba(255, 20, 147, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 20, 147, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .pinkguy-brutal-box {
+      border: 3px solid #0A0A0A;
+      box-shadow: 8px 8px 0px #0A0A0A;
+    }
+
+    .pinkguy-card {
+      background-color: #FFFFFF;
+      border: 3px solid #0A0A0A;
+      box-shadow: 6px 6px 0px #FF1493;
+    }
+
+    .pinkguy-btn-glow {
+      border: 2.5px solid #0A0A0A;
+      box-shadow: 4px 4px 0px #0A0A0A;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+    .pinkguy-btn-glow:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #0A0A0A;
+    }
+    .pinkguy-btn-glow:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #0A0A0A;
+    }
+  </style>
+</head>
+<body class="text-slate-800 dark:text-slate-100 antialiased aero-grid selection:bg-aerocyan-500 selection:text-white">
+
+  <!-- ==========================================================================
+       1. 頂部固定導覽列 (Sticky Navigation Bar + Pink Guy 建站秘笈按鈕)
+       ========================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-[#0B192C]/90 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2">
+
+        <!-- 左側個人識別標誌 -->
+        <a href="#" class="flex items-center gap-2.5 sm:gap-3 font-bold text-lg tracking-tight text-slate-900 dark:text-white group flex-shrink-0">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0B192C] via-[#0096B4] to-[#00B4D8] text-white flex items-center justify-center text-sm font-extrabold shadow-sm border border-aerocyan-500/40 group-hover:scale-105 transition-transform">
+            潘
+          </span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
+            <span class="text-base sm:text-lg">潘利安</span>
+            <span class="hidden sm:inline text-xs font-semibold text-aerocyan-600 dark:text-aerocyan-500 tracking-wider uppercase">Li-An Pan</span>
+          </div>
+        </a>
+
+        <!-- 桌面版導覽連結、建站秘笈按鈕與主題切換 -->
+        <div class="flex items-center gap-2 sm:gap-4 lg:gap-5">
+          <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <a href="#about" class="hover:text-aerocyan-600 dark:hover:text-aerocyan-500 transition-colors">關於我</a>
+            <a href="#timeline" class="hover:text-aerocyan-600 dark:hover:text-aerocyan-500 transition-colors">求學與榮譽</a>
+            <a href="#practice" class="hover:text-aerocyan-600 dark:hover:text-aerocyan-500 transition-colors">專業實踐</a>
+            <a href="#languages" class="hover:text-aerocyan-600 dark:hover:text-aerocyan-500 transition-colors">多語能力</a>
+            <a href="#media" class="hover:text-aerocyan-600 dark:hover:text-aerocyan-500 transition-colors">媒體報導</a>
+            <a href="#contact" class="hover:text-aerocyan-600 dark:hover:text-aerocyan-500 transition-colors">聯絡方式</a>
+          </nav>
+
+          <!-- ★ 醒目頂部入口按鈕：純粹 Pink Guy 風格建站操作秘笈 ★ -->
+          <button id="open-tutorial-btn" type="button" aria-label="開啟建站秘笈與操作教學"
+            class="pinkguy-btn-glow inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-[#FF1493] hover:bg-[#FF2A9D] text-white font-pinkdisplay font-extrabold text-xs sm:text-sm tracking-wide cursor-pointer">
+            <span class="text-sm sm:text-base">🍝</span>
+            <span>建站秘笈</span>
+            <span class="hidden md:inline text-[11px] font-mono uppercase bg-[#0A0A0A] text-[#FF85C8] px-1.5 py-0.5 rounded font-bold">TUTORIAL ARCHIVE</span>
+          </button>
+
+          <!-- 深色 / 淺色模式一鍵切換按鈕 -->
+          <button id="theme-toggle" type="button" aria-label="切換深淺色模式"
+            class="p-2.5 rounded-xl bg-slate-100 dark:bg-[#132844] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/80 transition-colors focus:outline-none focus:ring-2 focus:ring-aerocyan-500">
+            <!-- 太陽圖示（深色模式下顯示） -->
+            <svg class="w-5 h-5 hidden dark:block text-medal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            <!-- 月亮圖示（淺色模式下顯示） -->
+            <svg class="w-5 h-5 block dark:hidden text-[#0B192C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+          </button>
+
+          <!-- 手機版選單按鈕 -->
+          <button id="mobile-menu-btn" type="button" aria-label="開啟導覽選單"
+            class="lg:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-[#132844] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 手機版下拉選單 -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+        <a href="#about" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#132844]">關於我</a>
+        <a href="#timeline" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#132844]">求學與榮譽</a>
+        <a href="#practice" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#132844]">專業實踐</a>
+        <a href="#languages" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#132844]">多語能力</a>
+        <a href="#media" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#132844]">媒體報導</a>
+        <a href="#contact" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#132844]">聯絡方式</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- ==========================================================================
+         2. 個人主視覺區塊 (Hero Section)
+         ========================================================================== -->
+    <section class="py-14 sm:py-20 flex flex-col-reverse lg:flex-row items-center justify-between gap-10">
+
+      <!-- 左側核心簡介 -->
+      <div class="flex-1 text-center lg:text-left space-y-6">
+        <!-- 頂部榮譽徽章 -->
+        <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-medal-400 border border-amber-300/70 dark:border-amber-700/60 medal-glow">
+            <svg class="w-4 h-4 text-medal-500" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+            </svg>
+            <span>ESP 全國賽商管類冠軍 · TOEIC 965 金色證書</span>
+          </span>
+        </div>
+
+        <!-- 姓名與雙語識別 -->
+        <div class="space-y-3">
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            潘利安 <span class="block sm:inline text-2xl sm:text-4xl font-bold text-aerocyan-600 dark:text-aerocyan-500 sm:ml-2">Li-An Pan</span>
+          </h1>
+          <p class="text-base sm:text-xl font-bold text-slate-700 dark:text-slate-200 leading-snug">
+            來自印尼的跨文化商業與國際運籌實踐者
+          </p>
+          <p class="text-sm sm:text-base font-medium text-sky-800 dark:text-aerocyan-400">
+            龍華科技大學學生 × 遠雄自由貿易港區（Farglory Free Trade Zone）× 中山工商商業經營科傑出畢業生
+          </p>
+        </div>
+
+        <!-- 個人座右銘引言框 -->
+        <blockquote class="relative max-w-xl mx-auto lg:mx-0 pl-4 py-2.5 pr-4 rounded-r-xl border-l-4 border-medal-500 bg-white/80 dark:bg-[#11243E]/90 text-left shadow-sm">
+          <p class="text-base sm:text-lg font-bold text-slate-800 dark:text-white italic">
+            「努力不會背叛自己。」
+          </p>
+          <footer class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            — 從華語 A1 起步到 C1 流利級、多益 965 分與全國賽奪冠的堅持信念
+          </footer>
+        </blockquote>
+
+        <!-- 行動呼籲按鈕 -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#timeline" class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-[#0B192C] via-[#007799] to-[#00B4D8] hover:brightness-110 shadow-md shadow-aerocyan-500/20 transition-all hover:-translate-y-0.5">
+            探索求學與榮譽歷程
+          </a>
+          <a href="#contact" class="px-6 py-3 rounded-xl font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-[#11243E] border border-slate-200 dark:border-slate-700 hover:border-aerocyan-500 dark:hover:border-aerocyan-500 transition-all hover:-translate-y-0.5">
+            與我聯繫
+          </a>
+        </div>
+      </div>
+
+      <!-- 右側個人頭像框（支援同目錄 avatar.jpg 自動載入與精緻 SVG 降級） -->
+      <div class="relative flex-shrink-0">
+        <!-- 外圈航空青與金色雙重光暈 -->
+        <div class="w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-gradient-to-tr from-[#0B192C] via-[#00B4D8] to-[#F59E0B] p-1.5 shadow-2xl">
+          <div class="w-full h-full rounded-full bg-slate-100 dark:bg-[#11243E] flex items-center justify-center overflow-hidden relative">
+            <!-- 
+              ======================================================================
+              【GitHub 個人照片放置說明】
+              1. 請準備您的個人專業照片，並命名為「avatar.jpg」。
+              2. 將「avatar.jpg」上傳至與本「index.html」相同的 GitHub 儲存庫根目錄中。
+              3. 網頁會自動優先顯示 avatar.jpg；若尚未上傳照片，會自動切換為下方的商務專業 SVG 頭像。
+              ======================================================================
+            -->
+            <img src="avatar.jpg" alt="潘利安 Li-An Pan 個人照片"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('default-avatar').style.display='flex';">
+
+            <!-- 精緻商務專業預設 SVG 頭像 -->
+            <div id="default-avatar" style="display: none;" class="w-full h-full flex-col items-center justify-center bg-gradient-to-b from-sky-50 to-slate-200 dark:from-[#132844] dark:to-[#0B192C] text-[#0B192C] dark:text-aerocyan-400">
+              <svg class="w-32 h-32 sm:w-36 sm:h-36" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- 頭像輪廓 -->
+                <circle cx="100" cy="72" r="33" fill="currentColor"/>
+                <!-- 西裝肩線 -->
+                <path d="M38 174C38 140.863 64.8629 114 98 114H102C135.137 114 162 140.863 162 174V184H38V174Z" fill="currentColor"/>
+                <!-- 襯衫領口與航空青領帶 -->
+                <path d="M84 114L100 136L116 114H84Z" fill="#FFFFFF" fill-opacity="0.9"/>
+                <path d="M95 122L100 132L105 122H95Z" fill="#00B4D8"/>
+                <path d="M96 132L100 166L104 132H96Z" fill="#00B4D8"/>
+                <!-- 金色胸針點綴 -->
+                <circle cx="122" cy="144" r="4" fill="#F59E0B"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- 航空與學府定位徽章 -->
+        <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-[#0B192C] dark:bg-aerocyan-500 text-white dark:text-[#0B192C] text-xs font-extrabold tracking-wider shadow-lg border border-aerocyan-400/50">
+          LHU × FARGLORY FTZ
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==========================================================================
+         3. 核心數據亮點卡片 (Key Achievements Metrics)
+         ========================================================================== -->
+    <section class="py-6 reveal" aria-label="核心成就數據">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+
+        <!-- 數據卡片 1：TOEIC 多益金色證書 -->
+        <div class="bg-white dark:bg-[#11243E] p-6 rounded-2xl border border-amber-300/80 dark:border-amber-600/50 shadow-sm hover:-translate-y-1 transition-all relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-medal-400/20 to-transparent rounded-bl-3xl"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-medal-600 dark:text-medal-400">TOEIC 多益金色證書</span>
+            <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-medal-400">GOLD</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-1.5">
+            <span class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">965</span>
+            <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">/ 990 分</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            具備母語級國際商務英語聽讀與跨國溝通實力
+          </p>
+        </div>
+
+        <!-- 數據卡片 2：華語文能力測驗 TOCFL -->
+        <div class="bg-white dark:bg-[#11243E] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:-translate-y-1 transition-all relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-aerocyan-600 dark:text-aerocyan-500">華語文能力測驗 TOCFL</span>
+          </div>
+          <div class="mt-3 flex items-baseline gap-2">
+            <span class="text-xl font-bold text-slate-400 line-through">A1</span>
+            <span class="text-aerocyan-500 font-bold">→</span>
+            <span class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">C1</span>
+            <span class="text-sm font-semibold text-aerocyan-600 dark:text-aerocyan-400">流利級</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            從零基礎苦讀躍升至最高階流利等級，掌握專業華語報告與商務談判
+          </p>
+        </div>
+
+        <!-- 數據卡片 3：ESP 全國賽冠軍 -->
+        <div class="bg-white dark:bg-[#11243E] p-6 rounded-2xl border border-amber-300/80 dark:border-amber-600/50 shadow-sm hover:-translate-y-1 transition-all relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-medal-400/20 to-transparent rounded-bl-3xl"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-medal-600 dark:text-medal-400">第14屆 ESP 全國總決賽</span>
+          </div>
+          <div class="mt-3">
+            <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">全國冠軍</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            商業與管理類組全國第一，精熟國際商管專業英日文詞彙與聽寫說
+          </p>
+        </div>
+
+        <!-- 數據卡片 4：三語跨國實務 -->
+        <div class="bg-white dark:bg-[#11243E] p-6 rounded-2xl border border-slate-200/90 dark:border-slate-700/80 shadow-sm hover:-translate-y-1 transition-all relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-aerocyan-600 dark:text-aerocyan-500">跨文化三語實戰力</span>
+          </div>
+          <div class="mt-3">
+            <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">中 · 英 · 印尼</span>
+          </div>
+          <p class="mt-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+            無縫連結台灣、東協新南向與全球歐美供應鏈夥伴
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. 關於我 (About Me)
+         ========================================================================== -->
+    <section id="about" class="py-16 mt-6 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
+      <div class="space-y-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-aerocyan-600 dark:text-aerocyan-500">About Me</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">關於我｜跨文化成長與國際運籌視野</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          <!-- 左側個人故事與定位 -->
+          <div class="lg:col-span-2 bg-white dark:bg-[#11243E] p-6 sm:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p>
+              你好，我是<strong>潘利安（Li-An Pan）</strong>。來自印尼的我，懷抱著對商業管理與國際舞台的嚮往來到台灣求學，從最初華語僅有基礎 A1 程度開始，憑藉「<strong>努力不會背叛自己</strong>」的信念，在<strong>中山工商商業經營科建教合作班</strong>三年期間兼顧職場實務與學業苦讀，不僅將華語文能力推升至最高階 <strong>C1 流利級</strong>，更考取 <strong>TOEIC 多益 965 分金色證書</strong>，並代表學校勇奪<strong>第 14 屆專業英日文（ESP）詞彙與聽寫說能力大賽全國總決賽「商業與管理類」全國冠軍</strong>。
+            </p>
+            <p>
+              延續技職體系「做中學、學中做」的產學精神，我進入<strong>龍華科技大學（Lunghwa University of Science and Technology）</strong>深造，並將舞台拓展至緊鄰桃園國際機場的<strong>遠雄自由貿易港區（Farglory Free Trade Zone）</strong>。在這個全台唯一的空港型自貿港區與全球 AI 伺服器運籌核心中，我結合自身的中、英、印尼三語優勢與商管背景，持續深耕跨境物流、保稅加值營運與國際供應鏈協調。
+            </p>
+            <!-- 【自訂區】可在此補充個人近況或未來目標 -->
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800">
+              💡 <strong>【自訂區】個人補充說明：</strong> 您可隨時在此段編輯您目前在龍華科技大學的具體系所（如：企業管理系 / 國際企業系）以及在遠雄自貿港區的實習或任職部門細節。
+            </p>
+          </div>
+
+          <!-- 右側核心定位摘要卡 -->
+          <div class="flex flex-col justify-between gap-4">
+            <div class="bg-gradient-to-br from-[#0B192C] to-[#132844] text-white p-6 rounded-2xl border border-aerocyan-500/30 shadow-md space-y-3">
+              <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-aerocyan-400">
+                <span class="w-2 h-2 rounded-full bg-aerocyan-400 animate-pulse"></span>
+                <span>Current Focus</span>
+              </div>
+              <h3 class="text-lg font-bold">學用合一 × 全球運籌樞紐</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                立足北台灣產業廊帶，串聯<strong>龍華科大</strong>商管學術訓練與<strong>遠雄航空自貿港區</strong>「境內關外」24/7 智慧運籌實務。
+              </p>
+            </div>
+
+            <div class="bg-white dark:bg-[#11243E] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm space-y-2.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-medal-600 dark:text-medal-400">Core Strengths</div>
+              <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-200 font-medium">
+                <li class="flex items-center gap-2">
+                  <span class="text-aerocyan-500">✔</span> 建教合作三年職場抗壓與實戰力
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-aerocyan-500">✔</span> 跨國三語（中／英／印尼）商務溝通
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-aerocyan-500">✔</span> 自貿港區保稅物流與跨境貿易概念
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. 學經歷與榮譽時間軸 (Education, Experience & Honors Timeline)
+         ========================================================================== -->
+    <section id="timeline" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
+      <div class="space-y-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-aerocyan-600 dark:text-aerocyan-500">Milestones & Honors</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">求學經歷與榮譽時間軸</h2>
+          <p class="text-slate-500 dark:text-slate-400 mt-1 text-sm sm:text-base">從中山工商全國奪冠到龍華科大與遠雄自貿港區的產學進階之路</p>
+        </div>
+
+        <div class="relative border-l-2 border-aerocyan-500/60 ml-3 sm:ml-5 space-y-10 py-2">
+
+          <!-- 階段一：目前｜龍華科技大學 & 遠雄自由貿易港區 -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[10px] top-1.5 w-4 h-4 rounded-full bg-aerocyan-500 ring-4 ring-[#F4F7FB] dark:ring-[#0B192C]"></span>
+            <div class="bg-white dark:bg-[#11243E] p-6 sm:p-8 rounded-2xl border border-aerocyan-400/50 dark:border-aerocyan-500/40 shadow-sm space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-aerocyan-400 mb-1.5">
+                    目前階段 · 產學深耕
+                  </span>
+                  <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                    龍華科技大學（LHU）& 遠雄自由貿易港區（Farglory FTZ）
+                  </h3>
+                  <!-- 【自訂區】請在下方填入您的具體科系與遠雄自貿港區部門職務 -->
+                  <p class="text-sm font-semibold text-aerocyan-600 dark:text-aerocyan-400 mt-1">
+                    【自訂區：請填寫龍華科大具體系所／遠雄自貿港區部門與職務名稱】
+                  </p>
+                </div>
+                <span class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full bg-[#0B192C] dark:bg-aerocyan-500/20 text-white dark:text-aerocyan-300 border border-aerocyan-500/40 w-fit">
+                  2026.09 - 現在
+                </span>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                銜接技職產學精神，就讀<strong>龍華科技大學</strong>期間，結合桃園航空城與<strong>遠雄自由貿易港區</strong>（台灣唯一空港自貿港區、全球 AI 供應鏈與跨境運籌樞紐）的實務場域，深耕國際物流、自由貿易港區營運與跨境商務管理。
+              </p>
+
+              <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-aerocyan-500">
+                <li><strong>跨境運籌與保稅物流實務：</strong>熟悉「境內關外」通關機制、保稅倉儲作業與高科技產業（如 AI 伺服器零組件）轉運協調。</li>
+                <li><strong>跨語言商務支援：</strong>運用中、英、印尼三語能力協助國際客戶溝通、文件檢核與跨部門行政協調。</li>
+                <!-- 【自訂區】可新增在遠雄自貿港區或大學期間的專案成果 -->
+                <li><strong>【自訂區】：</strong>可在此補充您在大學專題或遠雄自貿港區參與的具體專案成果。</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 階段二：2026 年 7 月｜中山工商 114 學年度建教合作班（商業經營科）畢業 -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[10px] top-1.5 w-4 h-4 rounded-full bg-medal-500 ring-4 ring-[#F4F7FB] dark:ring-[#0B192C]"></span>
+            <div class="bg-white dark:bg-[#11243E] p-6 sm:p-8 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-medal-400 mb-1.5">
+                    傑出畢業生 · 雙語里程碑
+                  </span>
+                  <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                    中山工商 114 學年度建教合作班（商業經營科）畢業
+                  </h3>
+                </div>
+                <span class="text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 w-fit">
+                  2026 年 7 月
+                </span>
+              </div>
+
+              <ul class="space-y-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 list-disc list-inside marker:text-medal-500 leading-relaxed">
+                <li><strong>多益（TOEIC）965 分金色證書：</strong>在建教合作輪調實習的緊湊節奏中自律進修，考取近滿分 965 分佳績，展現卓越國際商務英語實力。</li>
+                <li><strong>華語文能力（TOCFL）A1 躍升至 C1 流利級：</strong>克服初來台時的語言隔閡，從最基礎 A1 級一路苦讀進階至最高階 C1 流利等級。</li>
+                <li><strong>建教產學歷練：</strong>完成三年商業經營科專業訓練與企業輪調實習，建立嚴謹的職場倫理、客戶服務與團隊協作能力。</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 階段三：2026 年 1 月｜第14屆 ESP 專業英日文詞彙與聽寫說能力大賽 全國冠軍 -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[10px] top-1.5 w-4 h-4 rounded-full bg-medal-500 ring-4 ring-[#F4F7FB] dark:ring-[#0B192C]"></span>
+            <div class="bg-gradient-to-r from-amber-50/80 to-white dark:from-[#18273C] dark:to-[#11243E] p-6 sm:p-8 rounded-2xl border border-amber-300/80 dark:border-amber-600/50 shadow-sm space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <span class="inline-flex items-center gap-1 text-xs font-extrabold px-2.5 py-0.5 rounded bg-medal-500 text-white mb-1.5">
+                    🏆 全國總決賽冠軍
+                  </span>
+                  <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                    第 14 屆專業英日文（ESP）詞彙與聽寫說能力大賽 全國總決賽
+                  </h3>
+                </div>
+                <span class="text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-medal-400 w-fit">
+                  2026 年 1 月
+                </span>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+                代表中山工商出戰<strong>商業與管理類組</strong>，在全國各校菁英選手雲集的總決賽中脫穎而出，勇奪<strong>全國冠軍</strong>，驗證在國際商務專業詞彙、聽力辨識與口語表達上的深厚功力。
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. 專業實踐與能力展示 (Professional Practice & Capabilities)
+         ========================================================================== -->
+    <section id="practice" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
+      <div class="space-y-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-aerocyan-600 dark:text-aerocyan-500">Professional Practice</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">三大核心專業實踐領域</h2>
+          <p class="text-slate-500 dark:text-slate-400 mt-1 text-sm sm:text-base">結合語言天賦、自貿港區運籌視野與建教商業實戰力</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- 專業領域 1：語言與跨文化溝通 -->
+          <div class="bg-white dark:bg-[#11243E] p-6 sm:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-aerocyan-500 transition-all flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/80 text-medal-600 dark:text-medal-400 flex items-center justify-center border border-amber-200/70 dark:border-amber-800/60">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">語言與跨文化溝通</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                精通印尼語（母語）、華語（TOCFL C1 流利級）與商務英語（TOEIC 965 分、ESP 商管全國冠軍），能精準進行跨國會議翻譯、商務書信撰寫與多文化團隊協調。
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-[#132844] text-slate-700 dark:text-slate-300">TOEIC 965 金色證書</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-[#132844] text-slate-700 dark:text-slate-300">TOCFL 華語 C1</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-[#132844] text-slate-700 dark:text-slate-300">ESP 商管冠軍</span>
+            </div>
+          </div>
+
+          <!-- 專業領域 2：自由貿易港區與國際運籌實務 -->
+          <div class="bg-white dark:bg-[#11243E] p-6 sm:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-aerocyan-500 transition-all flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-sky-50 dark:bg-sky-950/80 text-aerocyan-600 dark:text-aerocyan-400 flex items-center justify-center border border-sky-200/70 dark:border-sky-800/60">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">自由貿易港區與國際運籌實務</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                立足遠雄航空自由貿易港區，理解「境內關外」保稅物流運作、全球 AI 供應鏈轉運節奏、跨境貿易通關流程與 24/7 全天候智慧倉儲協作模式。
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-[#132844] text-slate-700 dark:text-slate-300">遠雄自貿港區實務</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-[#132844] text-slate-700 dark:text-slate-300">保稅與跨境貿易</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-[#132844] text-slate-700 dark:text-slate-300">AI 供應鏈轉運</span>
+            </div>
+          </div>
+
+          <!-- 專業領域 3：商業經營與產學實務 -->
+          <div class="bg-white dark:bg-[#11243E] p-6 sm:p-7 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-aerocyan-500 transition-all flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-200/70 dark:border-indigo-800/60">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">商業經營與產學實務</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                歷經三年建教合作輪調與龍華科大商管訓練，具備高度責任感、商管數據報表整理能力、客戶關係維護與跨部門行政專案推進實績。
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-[#132844] text-slate-700 dark:text-slate-300">三年建教實戰</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-[#132844] text-slate-700 dark:text-slate-300">商管數據分析</span>
+              <span class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 dark:bg-[#132844] text-slate-700 dark:text-slate-300">跨部門行政協調</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. 多語能力矩陣 (Multilingual Proficiency)
+         ========================================================================== -->
+    <section id="languages" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
+      <div class="space-y-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-aerocyan-600 dark:text-aerocyan-500">Multilingual Matrix</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">三語能力與國際認證一覽</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- 英語 -->
+          <div class="bg-white dark:bg-[#11243E] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-lg text-slate-900 dark:text-white">英語 English</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-medal-400">TOEIC 965 分</span>
+            </div>
+            <div class="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-gradient-to-r from-medal-500 to-amber-400 h-full rounded-full" style="width: 97%;"></div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              多益金色證書（965/990），第 14 屆 ESP 專業英日文大賽商業與管理類全國冠軍。
+            </p>
+          </div>
+
+          <!-- 華語 -->
+          <div class="bg-white dark:bg-[#11243E] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-lg text-slate-900 dark:text-white">華語 Mandarin</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-aerocyan-400">TOCFL C1 流利級</span>
+            </div>
+            <div class="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-gradient-to-r from-[#0096B4] to-aerocyan-400 h-full rounded-full" style="width: 94%;"></div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              從初抵台灣時的 A1 基礎級躍升至最高階 C1 流利級，流暢執行商務簡報、公文寫作與職場溝通。
+            </p>
+          </div>
+
+          <!-- 印尼語 -->
+          <div class="bg-white dark:bg-[#11243E] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-lg text-slate-900 dark:text-white">印尼語 Bahasa Indonesia</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400">母語 Native</span>
+            </div>
+            <div class="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-gradient-to-r from-emerald-600 to-teal-400 h-full rounded-full" style="width: 100%;"></div>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              母語級表達與文化理解，成為台灣企業對接印尼與東南亞供應鏈市場的關鍵橋樑。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         8. 媒體報導與公開事蹟 (Media & Recognition)
+         ========================================================================== -->
+    <section id="media" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
+      <div class="space-y-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-medal-600 dark:text-medal-400">Media & Recognition</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">媒體報導與公開事蹟</h2>
+          <p class="text-slate-500 dark:text-slate-400 mt-1 text-sm sm:text-base">多家主流媒體專題報導跨文化學習與全國競賽奪冠歷程</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- 媒體報導卡片 1：中華日報 -->
+          <article class="bg-white dark:bg-[#11243E] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-medal-500 transition-all flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2.5 py-1 rounded bg-sky-50 dark:bg-sky-950 text-sky-800 dark:text-aerocyan-400">中華日報</span>
+                <span class="text-xs text-slate-400">教育與人物專題</span>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">
+                中山工商建教班外籍生潘利安苦讀躍升華語 C1、多益考取 965 分
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                報導記錄來自印尼的潘利安秉持「努力不會背叛自己」信念，在建教合作輪調實習期間克服語言障礙，華語從 A1 進階至 C1 流利級並勇奪 ESP 全國冠軍。
+              </p>
+            </div>
+            <a href="https://www.cdns.com.tw/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-aerocyan-600 dark:text-aerocyan-400 hover:underline pt-2">
+              <span>前往中華日報查閱相關報導</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </article>
+
+          <!-- 媒體報導卡片 2：經濟日報 -->
+          <article class="bg-white dark:bg-[#11243E] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-medal-500 transition-all flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2.5 py-1 rounded bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-medal-400">經濟日報</span>
+                <span class="text-xs text-slate-400">技職產學亮點</span>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">
+                建教班實力驚豔！商業經營科潘利安奪第 14 屆 ESP 全國賽商管類冠軍
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                聚焦技職體系雙語與國際商務人才培育成果，肯定潘利安在商業與管理類專業英文詞彙與聽寫說全國總決賽脫穎而出的卓越表現。
+              </p>
+            </div>
+            <a href="https://money.udn.com/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-aerocyan-600 dark:text-aerocyan-400 hover:underline pt-2">
+              <span>前往經濟日報查閱相關報導</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </article>
+
+          <!-- 媒體報導卡片 3：鮮週報 -->
+          <article class="bg-white dark:bg-[#11243E] p-6 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 shadow-sm hover:border-medal-500 transition-all flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2.5 py-1 rounded bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400">鮮週報</span>
+                <span class="text-xs text-slate-400">校園榮譽榜</span>
+              </div>
+              <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white leading-snug">
+                三語全才閃耀全國！中山工商潘利安多益 965 金色證書樹立新典範
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                詳述潘利安如何透過自律時間管理與跨文化學習策略，同時掌握中、英、印尼三種語言，成為新南向國際商務與運籌領域的潛力新星。
+              </p>
+            </div>
+            <a href="https://freshweekly.tw/" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-aerocyan-600 dark:text-aerocyan-400 hover:underline pt-2">
+              <span>前往鮮週報查閱相關報導</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         9. 聯絡方式區塊 (Contact Section)
+         ========================================================================== -->
+    <section id="contact" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80 reveal">
+      <div class="bg-gradient-to-br from-[#0B192C] via-[#102642] to-[#0B192C] text-white rounded-3xl p-8 sm:p-12 border border-aerocyan-500/30 shadow-xl text-center space-y-8 relative overflow-hidden">
+        <!-- 背景光暈裝飾 -->
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-aerocyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-medal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-xl mx-auto space-y-3 relative z-10">
+          <span class="text-xs font-bold tracking-widest uppercase text-aerocyan-400">Get In Touch</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">與潘利安聯繫</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            歡迎針對自由貿易港區運籌、國際商務合作、跨文化專案或產學交流與我聯繫！
+          </p>
+        </div>
+
+        <!-- 【自訂區】一鍵複製 Email（請將下方的 lian.pan@example.com 改為您的真實信箱） -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 relative z-10">
+          <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#060E1A]/80 border border-slate-700 text-slate-200 font-mono text-sm sm:text-base">
+            <svg class="w-5 h-5 text-aerocyan-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            <span id="email-text">lian.pan@example.com</span>
+          </div>
+
+          <button id="copy-email-btn" type="button"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-[#0B192C] bg-aerocyan-500 hover:bg-aerocyan-400 transition-all active:scale-95 shadow-md">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path>
+            </svg>
+            <span>一鍵複製 Email</span>
+          </button>
+        </div>
+
+        <!-- 【自訂區】外部社群與機構連結（請替換為您的個人 LinkedIn / GitHub 網址） -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2 relative z-10">
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-medium transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4 text-aerocyan-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
+            <span>LinkedIn 個人檔案</span>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-medium transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4 text-aerocyan-400" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+            <span>GitHub 專頁</span>
+          </a>
+
+          <!-- 遠雄自由貿易港區官網 -->
+          <a href="https://www.fargloryftz.com/" target="_blank" rel="noopener noreferrer" aria-label="遠雄自由貿易港區"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-medium transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4 text-medal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+            <span>遠雄自由貿易港區</span>
+          </a>
+
+          <!-- 龍華科技大學官網 -->
+          <a href="https://www.lhu.edu.tw/" target="_blank" rel="noopener noreferrer" aria-label="龍華科技大學"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-sm font-medium transition-all hover:-translate-y-0.5">
+            <svg class="w-4 h-4 text-medal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+            <span>龍華科技大學</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       10. 頁尾 (Footer)
+       ========================================================================== -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-sm text-slate-500 dark:text-slate-400 border-t border-slate-200/80 dark:border-slate-800/80">
+    <p>&copy; <span id="current-year"></span> 潘利安 (Li-An Pan) · 龍華科技大學 × 遠雄自由貿易港區. All rights reserved.</p>
+  </footer>
+
+  <!-- ==========================================================================
+       11. 互動式建站秘笈與 GitHub 部署全攻略 Modal
+       風格：純粹 Filthy Frank / Pink Guy Neo-Brutalist 高反差亮粉紅美學
+       ========================================================================== -->
+  <div id="tutorial-modal" role="dialog" aria-modal="true" aria-labelledby="tutorial-modal-title"
+    class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#0A0A0A]/85 backdrop-blur-sm p-3 sm:p-6 lg:p-10">
+
+    <!-- 外層粗黑邊框 Neo-Brutalist 容器 -->
+    <div class="max-w-5xl mx-auto pinkguy-grid-bg text-[#0A0A0A] rounded-2xl pinkguy-brutal-box overflow-hidden my-2 sm:my-4">
+
+      <!-- 頂部 Pink Guy 高反差亮粉標頭 -->
+      <div class="relative bg-[#FF1493] text-white p-6 sm:p-8 border-b-4 border-[#0A0A0A]">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-lg bg-[#0A0A0A] text-[#FF85C8] border-2 border-[#0A0A0A] font-mono font-extrabold text-xs tracking-wider uppercase -rotate-1">
+              EY B0SS! NYEEEES! 🍝
+            </span>
+            <span class="px-3 py-1 rounded-lg bg-white text-[#0A0A0A] border-2 border-[#0A0A0A] font-mono font-extrabold text-xs tracking-wider uppercase rotate-1">
+              FRANKU'S WEB ARCHIVE · SINGLE-HTML
+            </span>
+          </div>
+
+          <!-- 返回個人主頁按鈕 -->
+          <button id="close-tutorial-btn" type="button"
+            class="pinkguy-btn-glow inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white hover:bg-[#FFF0F7] text-[#0A0A0A] font-pinkdisplay font-black text-xs sm:text-sm cursor-pointer">
+            <span>✕ 返回潘利安主頁</span>
+          </button>
+        </div>
+
+        <div class="mt-5 space-y-2">
+          <h2 id="tutorial-modal-title" class="font-pinkdisplay text-2xl sm:text-4xl font-extrabold tracking-tight text-white drop-shadow-[3px_3px_0px_#0A0A0A]">
+            WELCOME TO THE RICE FIELDS OF WEB DEV
+          </h2>
+          <p class="font-pinkdisplay text-lg sm:text-2xl font-black text-[#0A0A0A] bg-white inline-block px-3 py-1 rounded-lg border-2 border-[#0A0A0A] shadow-[3px_3px_0px_#0A0A0A]">
+            《個人履歷網站生成與 GitHub Pages 上線全攻略》
+          </p>
+          <p class="text-xs sm:text-sm text-white font-bold max-w-3xl leading-relaxed pt-1">
+            沒有廢話、沒有多餘套件！完整記錄本網站從「網路資料搜尋盤點」、「單一 HTML 提示詞咒語」、「本地替換微調」到「GitHub Pages 免費全球部署」的每一個實戰步驟。
+          </p>
+        </div>
+
+        <!-- 步驟快速分頁導覽列 -->
+        <div class="mt-6 flex flex-wrap gap-2 sm:gap-3" role="tablist" aria-label="教學步驟切換">
+          <button type="button" data-step-tab="all"
+            class="tutorial-tab-btn active-tab px-3.5 py-2 rounded-xl font-pinkdisplay font-extrabold text-xs sm:text-sm border-2 border-[#0A0A0A] bg-[#0A0A0A] text-white shadow-[3px_3px_0px_#FFFFFF] transition-all cursor-pointer">
+            🔥 全部總覽 (ALL STEPS)
+          </button>
+          <button type="button" data-step-tab="step1"
+            class="tutorial-tab-btn px-3.5 py-2 rounded-xl font-pinkdisplay font-extrabold text-xs sm:text-sm border-2 border-[#0A0A0A] bg-white text-[#0A0A0A] hover:bg-[#FF85C8] transition-all cursor-pointer">
+            STEP 01 · 資料搜尋盤點
+          </button>
+          <button type="button" data-step-tab="step2"
+            class="tutorial-tab-btn px-3.5 py-2 rounded-xl font-pinkdisplay font-extrabold text-xs sm:text-sm border-2 border-[#0A0A0A] bg-white text-[#0A0A0A] hover:bg-[#FF85C8] transition-all cursor-pointer">
+            STEP 02 · AI 生成提示詞
+          </button>
+          <button type="button" data-step-tab="step3"
+            class="tutorial-tab-btn px-3.5 py-2 rounded-xl font-pinkdisplay font-extrabold text-xs sm:text-sm border-2 border-[#0A0A0A] bg-white text-[#0A0A0A] hover:bg-[#FF85C8] transition-all cursor-pointer">
+            STEP 03 · 本地預覽與修改
+          </button>
+          <button type="button" data-step-tab="step4"
+            class="tutorial-tab-btn px-3.5 py-2 rounded-xl font-pinkdisplay font-extrabold text-xs sm:text-sm border-2 border-[#0A0A0A] bg-white text-[#0A0A0A] hover:bg-[#FF85C8] transition-all cursor-pointer">
+            STEP 04 · 上傳 GitHub 上線
+          </button>
+        </div>
+      </div>
+
+      <!-- 教學內容主體區塊 -->
+      <div class="p-5 sm:p-8 lg:p-10 space-y-8">
+
+        <!-- ====================================================================
+             STEP 01：網頁內容建立與網路資料搜尋策略
+             ==================================================================== -->
+        <section data-step-panel="step1" class="pinkguy-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-3 border-[#0A0A0A] pb-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-[#FF1493] text-white font-mono font-extrabold text-sm border-2 border-[#0A0A0A] shadow-[2px_2px_0px_#0A0A0A]">
+                STEP 01
+              </span>
+              <h3 class="font-pinkdisplay text-xl sm:text-2xl font-extrabold text-[#0A0A0A]">
+                網頁內容建立與網路公開資料搜尋策略
+              </h3>
+            </div>
+            <span class="text-xs font-mono font-extrabold px-2.5 py-1 rounded bg-[#0A0A0A] text-[#FF85C8]">
+              INTEL GATHERING
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base text-[#1E1E1E] font-medium leading-relaxed">
+            在請 AI 生成網頁前，先用精準關鍵字搜出自己的公開戰績，並用 Pink Guy 的直球作風把最強亮點塞進第一畫面！本網站的資料盤點分為以下兩大步驟：
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-[#FFF0F7] border-2 border-[#0A0A0A] space-y-2">
+              <h4 class="font-pinkdisplay font-extrabold text-[#0A0A0A] flex items-center gap-2">
+                <span>🔍 1. 精準關鍵字搜尋公式</span>
+              </h4>
+              <p class="text-xs sm:text-sm text-[#262626] leading-relaxed">
+                在 Google 搜尋時採用<strong>「姓名 + 學校 / 機構 / 競賽」</strong>組合拳，快速找出新聞報導與官方榜單：
+              </p>
+              <ul class="text-xs font-mono bg-[#0A0A0A] text-[#FF85C8] p-3 rounded-lg space-y-1 border-2 border-[#FF1493]">
+                <li>• "潘利安" "遠雄自貿區"</li>
+                <li>• "潘利安" "中山工商" 多益 965</li>
+                <li>• "潘利安" "龍華科大" OR "ESP 全國賽"</li>
+              </ul>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#FFF0F7] border-2 border-[#0A0A0A] space-y-2">
+              <h4 class="font-pinkdisplay font-extrabold text-[#0A0A0A] flex items-center gap-2">
+                <span>⚡ 2. 四大核心履歷模組結構</span>
+              </h4>
+              <ul class="text-xs sm:text-sm text-[#262626] space-y-1.5 list-disc list-inside font-medium">
+                <li><strong>硬核數據卡：</strong>TOEIC 965 金色證書、華語 A1→C1、全國冠軍。</li>
+                <li><strong>雙軌時間軸：</strong>現職產學（龍華科大 × 遠雄自貿港）→ 高職榮譽。</li>
+                <li><strong>媒體公信力：</strong>整理中華日報、經濟日報、鮮週報報導摘要。</li>
+                <li><strong>座右銘靈魂：</strong>用一句「努力不會背叛自己。」貫穿全站人格。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#FF1493]/15 border-2 border-[#0A0A0A] text-xs sm:text-sm text-[#0A0A0A] font-bold">
+            💡 <strong>實務小提醒（照片與版權保護）：</strong>公開新聞照片通常受媒體版權限制，因此網頁採用「本地相對路徑 <code class="bg-[#0A0A0A] text-white px-1.5 py-0.5 rounded">avatar.jpg</code> + 自動降級商務 SVG 頭像」機制，只要把個人照片命名為 <code class="bg-[#0A0A0A] text-white px-1.5 py-0.5 rounded">avatar.jpg</code> 放入同一資料夾即可無痛顯示！
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             STEP 02：單一 HTML 生成提示詞模板（附一鍵複製）
+             ==================================================================== -->
+        <section data-step-panel="step2" class="pinkguy-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-3 border-[#0A0A0A] pb-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-[#FF1493] text-white font-mono font-extrabold text-sm border-2 border-[#0A0A0A] shadow-[2px_2px_0px_#0A0A0A]">
+                STEP 02
+              </span>
+              <h3 class="font-pinkdisplay text-xl sm:text-2xl font-extrabold text-[#0A0A0A]">
+                單一 HTML 生成提示詞模板 (Prompt Engineering)
+              </h3>
+            </div>
+            <span class="text-xs font-mono font-extrabold px-2.5 py-1 rounded bg-[#FF1493] text-white border-2 border-[#0A0A0A]">
+              COPY & PASTE PROMPTS
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base text-[#1E1E1E] font-medium leading-relaxed">
+            為什麼要堅持<strong>「單一 HTML 檔案（Single-File HTML）」</strong>？因為 GitHub Pages 靜態託管不需要後端主機，把 HTML、Tailwind CSS 與 JavaScript 全塞進一個 <code class="bg-[#0A0A0A] text-[#FF85C8] px-1.5 py-0.5 rounded font-mono">index.html</code>，能做到<strong>零建置環境、雙擊即開、永不破圖</strong>！以下為三階段實戰提示詞：
+          </p>
+
+          <!-- 提示詞 1：初始架構生成 -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-pinkdisplay font-extrabold text-sm sm:text-base text-[#0A0A0A]">
+                🚀 階段 A：建立單一 HTML 個人網站骨架提示詞
+              </span>
+              <button type="button" data-copy-target="prompt-box-1"
+                class="copy-snippet-btn pinkguy-btn-glow px-3 py-1.5 rounded-lg bg-[#FF1493] hover:bg-[#FF2A9D] text-white font-pinkdisplay font-extrabold text-xs cursor-pointer">
+                📋 複製階段 A 提示詞
+              </button>
+            </div>
+            <pre id="prompt-box-1" class="bg-[#0A0A0A] text-[#F8FAFC] p-4 rounded-xl text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed border-3 border-[#FF1493]">幫我做一個我的個人介紹網頁，產生一個單獨的 index.html 檔案讓我可以直接放到 GitHub Pages。
+技術與設計要求：
+1. 所有 HTML、CSS（使用 Tailwind CSS CDN）與 JavaScript 必須整合在單一 index.html 檔案中，不需任何外部建置工具。
+2. 支援深色模式與淺色模式一鍵切換，並具備響應式設計（手機、平板、桌機皆完美顯示）。
+3. 包含導覽列、個人主視覺（大頭照預設讀取同資料夾 avatar.jpg，載入失敗時自動顯示精緻 SVG 頭像）、關於我、學經歷時間軸、專業能力卡片、聯絡方式（含一鍵複製 Email 功能）。
+4. 在需要自行修改個人資料的地方加上清楚的【自訂區】中文註解。</pre>
+          </div>
+
+          <!-- 提示詞 2：搜尋真實資料並迭代豐富內容 -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-pinkdisplay font-extrabold text-sm sm:text-base text-[#0A0A0A]">
+                🔎 階段 B：結合網路搜尋與學經歷迭代更新提示詞
+              </span>
+              <button type="button" data-copy-target="prompt-box-2"
+                class="copy-snippet-btn pinkguy-btn-glow px-3 py-1.5 rounded-lg bg-[#FF1493] hover:bg-[#FF2A9D] text-white font-pinkdisplay font-extrabold text-xs cursor-pointer">
+                📋 複製階段 B 提示詞
+              </button>
+            </div>
+            <pre id="prompt-box-2" class="bg-[#0A0A0A] text-[#F8FAFC] p-4 rounded-xl text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed border-3 border-[#FF1493]">請在網路上搜尋我的名字「【你的姓名】」與「【你的學校/公司/競賽關鍵字】」，利用找到的公開新聞報導、競賽得獎紀錄與學經歷資料更新上面的單一 index.html 網頁檔案：
+1. 視覺色系調整為符合我專業領域的主題色（例如深海藍與航空青）。
+2. 新增「核心數據亮點卡片」展示證照分數與全國賽名次，並新增「媒體報導與公開事蹟」區塊。
+3. 保留原本的深淺色切換與 avatar.jpg 自動降級機制，輸出完整可獨立執行的單一 HTML 檔案。</pre>
+          </div>
+
+          <!-- 提示詞 3：內嵌 Pink Guy 教學手冊模組 -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-pinkdisplay font-extrabold text-sm sm:text-base text-[#0A0A0A]">
+                🍝 階段 C：加入 Pink Guy 風格建站秘笈按鈕提示詞（本頁同款！）
+              </span>
+              <button type="button" data-copy-target="prompt-box-3"
+                class="copy-snippet-btn pinkguy-btn-glow px-3 py-1.5 rounded-lg bg-[#FF1493] hover:bg-[#FF2A9D] text-white font-pinkdisplay font-extrabold text-xs cursor-pointer">
+                📋 複製階段 C 提示詞
+              </button>
+            </div>
+            <pre id="prompt-box-3" class="bg-[#0A0A0A] text-[#F8FAFC] p-4 rounded-xl text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed border-3 border-[#FF1493]">請在原本個人網頁的頂部導覽列加入一個醒目按鈕，點擊後開啟全螢幕互動教學視窗，完整記錄本次網頁生成的資料搜尋方式、單一 HTML 提示詞模板與上傳 GitHub Pages 的詳細步驟。教學視窗採用純粹的 Filthy Frank / Pink Guy 亮粉紅與高反差粗黑邊框 Neo-Brutalist 風格，並保留所有程式碼在同一個 index.html 檔案中。</pre>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             STEP 03：本地預覽與個人資料微調
+             ==================================================================== -->
+        <section data-step-panel="step3" class="pinkguy-card rounded-2xl p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-3 border-[#0A0A0A] pb-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-[#FF1493] text-white font-mono font-extrabold text-sm border-2 border-[#0A0A0A] shadow-[2px_2px_0px_#0A0A0A]">
+                STEP 03
+              </span>
+              <h3 class="font-pinkdisplay text-xl sm:text-2xl font-extrabold text-[#0A0A0A]">
+                本地電腦預覽與【自訂區】資料替換
+              </h3>
+            </div>
+            <span class="text-xs font-mono font-extrabold px-2.5 py-1 rounded bg-[#0A0A0A] text-[#FF85C8]">
+              LOCAL SETUP
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-[#FFF0F7] border-2 border-[#0A0A0A] space-y-2 shadow-[4px_4px_0px_#0A0A0A]">
+              <div class="font-pinkdisplay font-extrabold text-[#FF1493] text-base">1. 建立專案資料夾</div>
+              <p class="text-xs sm:text-sm text-[#1E1E1E] font-medium">
+                在桌面建立一個資料夾（例如 <code class="bg-white px-1 border border-black rounded">my-portfolio</code>），將下載的檔案確認命名為全小寫 <strong><code class="bg-white px-1 border border-black rounded">index.html</code></strong>。
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FFF0F7] border-2 border-[#0A0A0A] space-y-2 shadow-[4px_4px_0px_#0A0A0A]">
+              <div class="font-pinkdisplay font-extrabold text-[#FF1493] text-base">2. 放入個人照片</div>
+              <p class="text-xs sm:text-sm text-[#1E1E1E] font-medium">
+                準備一張正方形或直式個人照片，重新命名為 <strong><code class="bg-white px-1 border border-black rounded">avatar.jpg</code></strong> 並放在與 <code class="bg-white px-1 border border-black rounded">index.html</code> 同一層資料夾內。
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#FFF0F7] border-2 border-[#0A0A0A] space-y-2 shadow-[4px_4px_0px_#0A0A0A]">
+              <div class="font-pinkdisplay font-extrabold text-[#FF1493] text-base">3. 搜尋【自訂區】修改</div>
+              <p class="text-xs sm:text-sm text-[#1E1E1E] font-medium">
+                用記事本或 VS Code 開啟 <code class="bg-white px-1 border border-black rounded">index.html</code>，按 <code class="bg-white px-1 border border-black rounded">Ctrl + F</code> 搜尋 <strong><code class="bg-white px-1 border border-black rounded">【自訂區】</code></strong>，填入科系、職稱、Email 與 LinkedIn 網址，存檔後雙擊即可用瀏覽器預覽！
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================================================
+             STEP 04：上傳至 GitHub 並啟用 GitHub Pages 詳細步驟
+             ==================================================================== -->
+        <section data-step-panel="step4" class="pinkguy-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-3 border-[#0A0A0A] pb-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-[#FF1493] text-white font-mono font-extrabold text-sm border-2 border-[#0A0A0A] shadow-[2px_2px_0px_#0A0A0A]">
+                STEP 04
+              </span>
+              <h3 class="font-pinkdisplay text-xl sm:text-2xl font-extrabold text-[#0A0A0A]">
+                上傳至 GitHub 並啟用 GitHub Pages 免費全球上線
+              </h3>
+            </div>
+            <span class="text-xs font-mono font-extrabold px-2.5 py-1 rounded bg-[#FF1493] text-white border-2 border-[#0A0A0A]">
+              DEPLOY TO GITHUB
+            </span>
+          </div>
+
+          <!-- 方式一：網頁版拖曳上傳（零指令、新手最推薦） -->
+          <div class="space-y-3">
+            <h4 class="font-pinkdisplay text-lg font-extrabold text-[#0A0A0A] flex items-center gap-2">
+              <span>🌐 方法一：GitHub 網頁介面直接拖曳上傳（免裝任何軟體，3 分鐘完成）</span>
+            </h4>
+            <ol class="space-y-3 text-xs sm:text-sm text-[#1E1E1E] font-medium list-decimal list-inside bg-[#FFF0F7] p-5 rounded-xl border-2 border-[#0A0A0A] leading-relaxed">
+              <li>
+                <strong>建立 GitHub 儲存庫（Repository）：</strong>登入 <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="underline font-extrabold text-[#FF1493]">GitHub.com</a>，點擊右上角 <strong>「+」→「New repository」</strong>。
+                <br><span class="text-xs text-[#404040] ml-4">👉 若將 Repository name 命名為 <code class="bg-white px-1 border border-black rounded">你的帳號.github.io</code>，未來網址會是最簡潔的 <code class="bg-white px-1 border border-black rounded">https://你的帳號.github.io/</code>；也可命名為任意英文名稱如 <code class="bg-white px-1 border border-black rounded">personal-website</code>。務必勾選 <strong>Public（公開）</strong>，最後點擊 <strong>Create repository</strong>。</span>
+              </li>
+              <li>
+                <strong>上傳檔案：</strong>進入剛建好的儲存庫頁面，點擊畫面中間的 <strong>「uploading an existing file」</strong>（或右上角 <strong>Add file → Upload files</strong>）。
+              </li>
+              <li>
+                <strong>拖入檔案並送出（Commit）：</strong>將資料夾中的 <strong><code class="bg-white px-1 border border-black rounded">index.html</code></strong> 與 <strong><code class="bg-white px-1 border border-black rounded">avatar.jpg</code></strong> 一起拖曳進上傳框，等待進度條跑完後，滑到下方點擊綠色按鈕 <strong>「Commit changes」</strong>。
+              </li>
+              <li>
+                <strong>開啟 GitHub Pages 網站託管：</strong>點擊儲存庫上方的 <strong>「Settings（設定）」</strong>分頁 → 左側選單找到 <strong>「Pages」</strong>。
+              </li>
+              <li>
+                <strong>設定發布分支：</strong>在 <strong>Build and deployment → Source</strong> 保持 <code class="bg-white px-1 border border-black rounded">Deploy from a branch</code>，下方 Branch 選擇 <strong><code class="bg-white px-1 border border-black rounded">main</code></strong>、資料夾選擇 <strong><code class="bg-white px-1 border border-black rounded">/ (root)</code></strong>，點擊 <strong>Save</strong>。
+              </li>
+              <li>
+                <strong>取得專屬公開網址：</strong>等待約 1～2 分鐘後重新整理 Pages 頁面，頂部就會出現 <strong>「Your site is live at https://...」</strong> 的綠色橫幅，點擊即可在手機與電腦瀏覽你的個人網站！
+              </li>
+            </ol>
+          </div>
+
+          <!-- 方式二：Git 終端機指令部署 -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-pinkdisplay font-extrabold text-sm sm:text-base text-[#0A0A0A]">
+                ⌨️ 方法二：進階工程師 Git CLI 終端機一鍵推送指令
+              </span>
+              <button type="button" data-copy-target="git-cli-box"
+                class="copy-snippet-btn pinkguy-btn-glow px-3 py-1.5 rounded-lg bg-[#0A0A0A] hover:bg-[#262626] text-[#FF85C8] font-pinkdisplay font-extrabold text-xs cursor-pointer">
+                📋 複製 Git 指令
+              </button>
+            </div>
+            <pre id="git-cli-box" class="bg-[#0A0A0A] text-[#F8FAFC] p-4 rounded-xl text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed border-3 border-[#FF1493]"># 1. 進入你的網站資料夾並初始化 Git
+git init
+git add index.html avatar.jpg
+git commit -m "feat: deploy personal portfolio website"
+
+# 2. 連結你的 GitHub 遠端儲存庫並推送至 main 分支
+git branch -M main
+git remote add origin https://github.com/你的帳號/你的儲存庫名稱.git
+git push -u origin main</pre>
+          </div>
+
+          <!-- 常見排錯檢查表 -->
+          <div class="p-4 rounded-xl bg-[#0A0A0A] text-white border-3 border-[#FF1493] space-y-2">
+            <div class="font-pinkdisplay font-extrabold text-sm sm:text-base text-[#FF2A9D]">
+              🚨 常見問題排錯檢核表 (TROUBLESHOOTING)
+            </div>
+            <ul class="text-xs sm:text-sm space-y-1 list-disc list-inside text-slate-200">
+              <li><strong>打開網址出現 404 Not Found？</strong> 請檢查檔名是否為全小寫 <code class="text-[#FF85C8]">index.html</code>（不可為 <code class="text-[#FF85C8]">Index.html</code> 或 <code class="text-[#FF85C8]">潘利安.html</code>），且必須放在儲存庫最外層根目錄。</li>
+              <li><strong>更新檔案後畫面沒變？</strong> GitHub Pages 快取約需 60 秒更新，請在瀏覽器按 <code class="text-[#FF85C8]">Ctrl + Shift + R</code>（Mac 為 <code class="text-[#FF85C8]">Cmd + Shift + R</code>）強制清除快取重整。</li>
+              <li><strong>大頭照沒有顯示？</strong> 確認照片檔名為全小寫 <code class="text-[#FF85C8]">avatar.jpg</code>，副檔名不要變成 <code class="text-[#FF85C8]">avatar.jpg.jpg</code>。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 底部返回按鈕 -->
+        <div class="text-center pt-2 pb-4">
+          <button id="bottom-close-tutorial-btn" type="button"
+            class="pinkguy-btn-glow px-8 py-3.5 rounded-2xl bg-[#FF1493] hover:bg-[#FF2A9D] text-white font-pinkdisplay font-extrabold text-base sm:text-lg tracking-wide cursor-pointer">
+            🍝 閱畢收起秘笈 · 返回潘利安個人主頁
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       複製成功提示訊息框 (Toast Notification)
+       ========================================================================== -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-2 px-4 py-3 rounded-xl bg-[#0B192C] dark:bg-slate-100 text-white dark:text-[#0B192C] text-sm font-semibold shadow-2xl border border-aerocyan-500/40 opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    <svg class="w-4 h-4 text-aerocyan-400 dark:text-aerocyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+    </svg>
+    <span id="toast-message">已成功複製 Email 至剪貼簿！</span>
+  </div>
+
+  <!-- ==========================================================================
+       互動功能腳本 (Vanilla JavaScript)
+       ========================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. 自動更新頁尾年份
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      // 2. 深色 / 淺色模式切換與 localStorage 偏好記憶
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle');
+
+      const savedTheme = localStorage.getItem('theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
+        htmlEl.classList.add('dark');
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        const isDark = htmlEl.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+
+      // 3. 手機版漢堡選單開關
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      // 4. 通用複製工具函式與 Toast 提示
+      const toast = document.getElementById('toast');
+      const toastMessageEl = document.getElementById('toast-message');
+      let toastTimer;
+
+      function showToast(msg = '已成功複製至剪貼簿！') {
+        clearTimeout(toastTimer);
+        toastMessageEl.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+        }, 2500);
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          console.error('複製失敗:', err);
+        } finally {
+          document.body.removeChild(tempInput);
+        }
+      }
+
+      // 一鍵複製 Email
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const emailText = document.getElementById('email-text').textContent.trim();
+      copyEmailBtn.addEventListener('click', () => {
+        copyTextToClipboard(emailText, '已成功複製 Email 至剪貼簿！');
+      });
+
+      // 教學秘笈內所有提示詞與 Git 指令一鍵複製
+      const copySnippetBtns = document.querySelectorAll('.copy-snippet-btn');
+      copySnippetBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            copyTextToClipboard(targetEl.textContent.trim(), '🍝 EY B0SS! 已成功複製咒語／指令！');
+          }
+        });
+      });
+
+      // 5. Pink Guy × 文藝復興 建站秘笈 Modal 開關與步驟分頁篩選
+      const tutorialModal = document.getElementById('tutorial-modal');
+      const openTutorialBtn = document.getElementById('open-tutorial-btn');
+      const closeTutorialBtn = document.getElementById('close-tutorial-btn');
+      const bottomCloseTutorialBtn = document.getElementById('bottom-close-tutorial-btn');
+
+      function openTutorialModal() {
+        tutorialModal.classList.remove('hidden');
+        tutorialModal.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeTutorialModal() {
+        tutorialModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      openTutorialBtn.addEventListener('click', openTutorialModal);
+      closeTutorialBtn.addEventListener('click', closeTutorialModal);
+      bottomCloseTutorialBtn.addEventListener('click', closeTutorialModal);
+
+      // 點擊背景遮罩關閉或按 ESC 關閉
+      tutorialModal.addEventListener('click', (e) => {
+        if (e.target === tutorialModal) {
+          closeTutorialModal();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !tutorialModal.classList.contains('hidden')) {
+          closeTutorialModal();
+        }
+      });
+
+      // 步驟分頁切換邏輯
+      const tabBtns = document.querySelectorAll('.tutorial-tab-btn');
+      const stepPanels = document.querySelectorAll('[data-step-panel]');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selectedStep = btn.getAttribute('data-step-tab');
+
+          // 更新按鈕高亮狀態（純粹 Pink Guy 黑白亮粉對比切換）
+          tabBtns.forEach(b => {
+            b.classList.remove('bg-[#0A0A0A]', 'text-white', 'shadow-[3px_3px_0px_#FFFFFF]');
+            b.classList.add('bg-white', 'text-[#0A0A0A]');
+          });
+          btn.classList.remove('bg-white', 'text-[#0A0A0A]');
+          btn.classList.add('bg-[#0A0A0A]', 'text-white', 'shadow-[3px_3px_0px_#FFFFFF]');
+
+          // 顯示對應步驟區塊
+          stepPanels.forEach(panel => {
+            if (selectedStep === 'all' || panel.getAttribute('data-step-panel') === selectedStep) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 6. 捲動進場動畫 (Intersection Observer)
+      const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      revealElements.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
